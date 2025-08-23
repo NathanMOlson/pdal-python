@@ -21,6 +21,11 @@ else()
 endif()
 
 message("Looking for NumPy at ${Python3_NumPy_INCLUDE_DIRS}")
+file(GLOB DIR_CONTENTS "${Python3_NumPy_INCLUDE_DIRS}/*")
+message("Contents of ${Python3_NumPy_INCLUDE_DIRS}:")
+foreach(ITEM ${DIR_CONTENTS})
+    message("  ${ITEM}")
+endforeach()
 
 # find Python3
 find_package(Python3 COMPONENTS Interpreter ${DEVELOPMENT_COMPONENT} NumPy REQUIRED)

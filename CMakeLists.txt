@@ -25,7 +25,7 @@ message("Looking for NumPy at ${Python3_NumPy_INCLUDE_DIRS}")
 # find Python3
 find_package(Python3 COMPONENTS Interpreter ${DEVELOPMENT_COMPONENT} NumPy REQUIRED)
 
-message("Python: ${PYTHON3_EXECUTABLE}")
+message("Python: ${Python3_EXECUTABLE}")
 message("NumPy found: ${Python3_NumPy_FOUND}")
 message("NumPy version: ${Python3_NumPy_VERSION}")
 message("Python3_NumPy_INCLUDE_DIRS: ${Python3_NumPy_INCLUDE_DIRS}")

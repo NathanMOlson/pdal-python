@@ -31,8 +31,8 @@ message("Python3_NumPy_INCLUDE_DIRS: ${Python3_NumPy_INCLUDE_DIRS}")
 # find PDAL. Require 2.1+
 find_package(PDAL 2.7 REQUIRED)
 
-# Add PyBind11
-add_subdirectory(pybind11)
+# find PyBind11
+find_package(pybind11 REQUIRED)
 
 set(extension "libpdalpython")
 pybind11_add_module(${extension} MODULE
@@ -44,4 +44,3 @@ pybind11_add_module(${extension} MODULE
 target_include_directories(${extension} PRIVATE ${Python3_NumPy_INCLUDE_DIRS})
 target_link_libraries(${extension} PRIVATE ${PDAL_LIBRARIES})
 install(TARGETS ${extension} LIBRARY DESTINATION "pdal")
-install(FILES src/pdal/__init__.py src/pdal/pipeline.py src/pdal/drivers.py DESTINATION "pdal")

@@ -20,6 +20,8 @@ else()
     set(DEVELOPMENT_COMPONENT "Development")
 endif()
 
+message("Looking for NumPy at ${Python3_NumPy_INCLUDE_DIRS}")
+
 # find Python3
 find_package(Python3 COMPONENTS Interpreter ${DEVELOPMENT_COMPONENT} NumPy REQUIRED)
 
